@@ -1,93 +1,107 @@
-Comparação de Algoritmos de Ordenação em C ⚙️📊
+# 📊 Comparação de Algoritmos de Ordenação em C
 
-Este projeto foi desenvolvido em linguagem C com foco na implementação e comparação de algoritmos clássicos de ordenação. O programa lê números inteiros a partir de um arquivo .txt, verifica se já estão ordenados e mede o tempo de execução de diferentes métodos de ordenação.
+Este projeto implementa e compara diferentes algoritmos clássicos de ordenação em linguagem C, medindo o tempo de execução de cada um.
 
-🎯 Objetivo
+Agora, os números são inseridos diretamente pelo usuário via teclado, sem necessidade de upload de arquivo `.txt`.
 
-O objetivo do projeto é analisar o desempenho prático de algoritmos de ordenação, permitindo comparar seus tempos de execução sobre o mesmo conjunto de dados.
+---
 
-A proposta é entender, na prática, como cada algoritmo se comporta em termos de eficiência e processamento.
+## 🚀 Algoritmos Implementados
 
-🧠 Como Funciona
+* 🔁 Bubble Sort
+* 📌 Insertion Sort
+* 🎯 Selection Sort
+* ⚡ Quick Sort
 
-O programa utiliza entrada via terminal e segue o seguinte fluxo:
+---
 
-📂 Leitura de Arquivo
-O usuário informa o caminho completo de um arquivo .txt contendo números inteiros (um por linha). O programa pode ler até 10.000 valores.
+## 🧠 Como Funciona
 
-📈 Verificação de Ordem
-Antes de ordenar, o sistema identifica se os dados já estão:
+1. O programa pergunta quantos números o usuário deseja inserir.
+2. O usuário digita os números (separados por espaço ou Enter).
+3. O sistema:
 
-Em ordem crescente
+   * Verifica se os números já estão ordenados.
+   * Executa cada algoritmo de ordenação.
+   * Mede o tempo de execução de cada um.
+   * Indica qual foi o algoritmo mais rápido.
+4. Os vetores ordenados são salvos automaticamente em arquivos `.txt`.
 
-Em ordem decrescente
+---
 
-Não ordenados
+## 📥 Entrada de Dados
 
-⚡ Execução dos Algoritmos
-Os seguintes algoritmos são aplicados:
+O usuário deve informar:
 
-Bubble Sort
+* Quantidade de números (até 10000)
+* Os números inteiros a serem ordenados
 
-Insertion Sort
+Exemplo:
 
-Selection Sort
+```
+Quantos numeros voce quer inserir? (1 a 10000): 5
+Agora digite os 5 numeros:
+10 4 7 2 9
+```
 
-Quick Sort
+---
 
-Cada algoritmo é executado sobre uma cópia do vetor original para garantir comparação justa.
+## 📤 Arquivos Gerados
 
-⏱️ Medição de Tempo
-O tempo de execução é calculado utilizando a função clock() da biblioteca time.h.
+Após a execução, os seguintes arquivos são criados automaticamente:
 
-📄 Geração de Arquivos
-Após a ordenação, são gerados arquivos contendo os resultados ordenados:
+* `bubble_sorted.txt`
+* `quick_sorted.txt`
+* `selection_sorted.txt`
 
-bubble_sorted.txt
+Cada arquivo contém os números ordenados pelo respectivo algoritmo.
 
-selection_sorted.txt
+---
 
-quick_sorted.txt
+## ⏱ Medição de Tempo
 
-🏆 Resultado Final
-O programa exibe no terminal o tempo de cada algoritmo e informa qual foi o mais rápido na execução.
+O tempo é calculado utilizando a função `clock()` da biblioteca `<time.h>`, retornando o tempo em segundos.
 
-🛠️ Tecnologias e Conceitos Utilizados
+Exemplo de saída:
 
-Este projeto foi desenvolvido utilizando a linguagem C, aplicando os seguintes conceitos:
+```
+Bubble Sort: 0.012345 segundos
+Insertion Sort: 0.003210 segundos
+Selection Sort: 0.005678 segundos
+O melhor algoritmo foi Insertion Sort.
+```
 
-Lógica de Programação
+---
 
-Estruturas de Repetição e Condição
+## 🛠 Como Compilar
 
-Manipulação de Arquivos (fopen, fscanf, fprintf)
+No terminal (Linux, Mac ou WSL):
 
-Manipulação de Vetores
-
-Ponteiros e Funções
-
-Medição de desempenho com clock()
-
-Bibliotecas utilizadas:
-
-stdio.h
-
-stdlib.h
-
-time.h
-
-string.h
-
-🚀 Como Executar
-
-1️⃣ Certifique-se de ter um compilador C instalado (como GCC).
-
-2️⃣ Compile o programa:
-
-gcc Ordenacao.c -o ordenacao
-
-3️⃣ Execute:
-
+```
+gcc main.c -o ordenacao
 ./ordenacao
+```
 
-4️⃣ Informe o caminho completo do arquivo .txt quando solicitado.
+No Windows (MinGW):
+
+```
+gcc main.c -o ordenacao.exe
+ordenacao.exe
+```
+
+---
+
+## 📚 Conceitos Demonstrados
+
+* Manipulação de arrays
+* Ponteiros e função `swap`
+* Recursividade (Quick Sort)
+* Medição de desempenho
+* Escrita em arquivos
+* Validação de entrada do usuário
+
+---
+
+## 🎯 Objetivo do Projeto
+
+O objetivo é comparar o desempenho de algoritmos clássicos de ordenação e analisar qual se comporta melhor dependendo da quantidade e organização inicial dos dados.
