@@ -133,23 +133,6 @@ double measureSortTime(void (*sortFunc)(int[], int), int arr[], int n)
     return timeTaken;
 }
 
-int readNumbersFromFile(const char *filename, int arr[], int maxSize)
-{
-    FILE *file = fopen(filename, "r");
-    if (file == NULL)
-    {
-        printf("Erro ao abrir o arquivo %s.\n", filename);
-        return 0;
-    }
-
-    int count = 0;
-    while (count < maxSize && fscanf(file, "%d", &arr[count]) == 1)
-        count++;
-
-    fclose(file);
-    return count;
-}
-
 int isSorted(int arr[], int n)
 {
     int ascending = 1, descending = 1;
@@ -167,30 +150,62 @@ int isSorted(int arr[], int n)
     return 0;
 }
 
+/*
+    NOVO: leitura digitada pelo usuario
+    - Voce escolhe quantos numeros vai inserir (ate SIZE)
+    - Pode colar varios numeros de uma vez (separados por espaco e/ou quebra de linha)
+*/
+int readNumbersFromUser(int arr[], int maxSize)
+{
+    int n;
+
+    printf("Quantos numeros voce quer inserir? (1 a %d): ", maxSize);
+    if (scanf("%d", &n) != 1)
+    {
+        printf("Entrada invalida.\n");
+        return 0;
+    }
+
+    if (n < 1 || n > maxSize)
+    {
+        printf("Quantidade fora do limite.\n");
+        return 0;
+    }
+
+    printf("Agora digite os %d numeros (pode separar por espaco ou Enter):\n", n);
+
+    for (int i = 0; i < n; i++)
+    {
+        if (scanf("%d", &arr[i]) != 1)
+        {
+            printf("Entrada invalida no numero %d.\n", i + 1);
+            return 0;
+        }
+    }
+
+    return n;
+}
+
 int main()
 {
     int arr[SIZE];
-    char filename[256];
 
-    printf("Digite o caminho completo do arquivo .txt: ");
-    fgets(filename, sizeof(filename), stdin);
-    filename[strcspn(filename, "\n")] = '\0';
-
-    int n = readNumbersFromFile(filename, arr, SIZE);
+    // Em vez de ler arquivo, agora o usuario digita
+    int n = readNumbersFromUser(arr, SIZE);
     if (n == 0)
     {
-        printf("Nenhum número foi lido do arquivo.\n");
+        printf("Nenhum numero foi lido.\n");
         return 1;
     }
 
     int order = isSorted(arr, n);
 
     if (order == 1)
-        printf("O arquivo está em ordem crescente.\n");
+        printf("Os numeros estao em ordem crescente.\n");
     else if (order == -1)
-        printf("O arquivo está em ordem decrescente.\n");
+        printf("Os numeros estao em ordem decrescente.\n");
     else
-        printf("O arquivo não está ordenado.\n");
+        printf("Os numeros nao estao ordenados.\n");
 
     double timeBubble = measureSortTime(bubbleSort, arr, n);
     double timeInsertion = measureSortTime(insertionSort, arr, n);
